@@ -1,0 +1,383 @@
+body{
+    font-family:'Minecraft';
+    background:linear-gradient(135deg,#ffd6e7,#d8f3dc);
+    min-height:100vh;
+    overflow-x:hidden;
+    color:#232c8b;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+
+@font-face {
+    font-family: 'Minecraft';
+    src: url('Minecraft.ttf');
+}
+
+/* HEARTS */
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.hearts span{
+    position:absolute;
+    bottom:-50px;
+    font-size:20px;
+    animation:float 12s linear infinite;
+}
+
+.hearts span:nth-child(1){left:5%;animation-delay:0s;}
+.hearts span:nth-child(2){left:15%;animation-delay:2s;}
+.hearts span:nth-child(3){left:25%;animation-delay:4s;}
+.hearts span:nth-child(4){left:35%;animation-delay:6s;}
+.hearts span:nth-child(5){left:45%;animation-delay:1s;}
+.hearts span:nth-child(6){left:55%;animation-delay:3s;}
+.hearts span:nth-child(7){left:65%;animation-delay:5s;}
+.hearts span:nth-child(8){left:75%;animation-delay:7s;}
+.hearts span:nth-child(9){left:85%;animation-delay:2s;}
+.hearts span:nth-child(10){left:95%;animation-delay:4s;}
+
+@keyframes float{
+    0%{
+        transform:translateY(0);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* HEADER */
+
+header{
+    text-align:center;
+    padding:80px 20px 40px;
+}
+
+header h1{
+    font-family:'Minecraft';
+    font-size:5rem;
+    color:#80ffa6;
+}
+
+header p{
+    margin-top:10px;
+    font-size:1rem;
+    color: white;
+
+}
+\/* NAVBAR */
+
+nav{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:50px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#13941c;
+    background:white;
+    padding:12px 20px;
+    border-radius:30px;
+    box-shadow:0 4px 10px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+nav a:hover{
+    transform:translateY(-4px);
+}
+
+/* SECTION */
+
+section{
+    max-width:900px;
+    margin:auto;
+    padding:60px 20px;
+}
+
+.card{
+    background:rgba(255,255,255,.7);
+    backdrop-filter:blur(10px);
+    border-radius:30px;
+    padding:30px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+/* TITLES */
+
+.section-title{
+    text-align:center;
+    font-family: 'Minecraft';
+    font-size:3rem;
+    color:#ff6fa8;
+    margin-bottom:30px;
+}
+
+/* MUSIC */
+
+.spotify-box{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.spotify-box p{
+    margin-bottom:15px;
+}
+
+/* SUPPORT */
+
+.support-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+}
+
+.support-box{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.support-box h3{
+    margin-bottom:10px;
+}
+
+/* GALLERY */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:20px;
+    object-fit:cover;
+    box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:50px 20px;
+}
+
+/* LETTER */
+.letter{
+    position:fixed;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%, -50%);
+
+    width:min(90vw, 1000px);
+    max-height:80vh;
+    overflow-y:auto;
+
+    background:rgba(0,0,0,.75);
+    backdrop-filter:blur(12px);
+
+    border-radius:20px;
+    padding:40px;
+
+    text-align:center;
+    color:white;
+
+    z-index:9999;
+
+    display:none;
+}
+
+.letter.show{
+    display:block;
+}
+
+@keyframes bounce{
+    0%,100%{ transform:translateX(-50%) translateY(0); }
+    50%{ transform:translateX(-50%) translateY(-5px); }
+}
+
+.music-popup{
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,.6);
+    backdrop-filter:blur(8px);
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:999;
+}
+
+.music-popup.show{
+    display:flex;
+}
+
+.music-card{
+    width:min(90vw,900px);
+
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(20px);
+
+    padding:30px;
+    border-radius:25px;
+
+    position:relative;
+}
+
+.music-card h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:white;
+}
+
+.close-btn{
+    position:absolute;
+    top:15px;
+    right:15px;
+
+    border:none;
+    background:white;
+
+    width:40px;
+    height:40px;
+
+    border-radius:50%;
+    cursor:pointer;
+
+    font-size:1.2rem;
+}
+
+.music-popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,.7);
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:9999;
+}
+
+.music-popup.show{
+    display:flex;
+}
+
+.music-card{
+    width:min(90vw,900px);
+
+    background:white;
+    padding:20px;
+
+    border-radius:20px;
+
+    position:relative;
+}
+
+.close-btn{
+    position:absolute;
+    top:10px;
+    right:10px;
+
+    width:40px;
+    height:40px;
+
+    border:none;
+    border-radius:50%;
+
+    cursor:pointer;
+}
+
+.support-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    margin-bottom:30px;
+}
+
+.support-buttons button{
+    font-family:'Minecraft';
+    border:none;
+    cursor:pointer;
+    background:white;
+    color:#13941c;
+    padding:12px 18px;
+    border-radius:25px;
+}
+
+.support-message{
+    max-width:900px;
+    margin:auto;
+    padding:30px;
+
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(12px);
+
+    border-radius:20px;
+    color:white;
+    line-height:1.8;
+}
+
+.support-title{
+    color:#80ffa6;
+}
+
+.close-letter{
+    position:absolute;
+    top:15px;
+    right:15px;
+
+    width:40px;
+    height:40px;
+
+    border:none;
+    border-radius:50%;
+
+    background:white;
+    color:#13941c;
+
+    cursor:pointer;
+    font-size:1.2rem;
+}
+
+#bg-image{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+}
